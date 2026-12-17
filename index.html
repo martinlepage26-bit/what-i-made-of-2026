@@ -67,13 +67,18 @@ button{color:var(--ink);font:600 .88rem/1.35 var(--sans)}
 .december{border-bottom:0}.december .date svg{width:100px;height:65px}
 .agent-handoff{margin:1rem 0;padding:clamp(.8rem,3vw,1.25rem);border:1px solid var(--line);border-top:2px solid var(--green);background:#f0ebde;scroll-margin-block-start:1rem}
 .agent-handoff h3{font:400 clamp(1.45rem,3vw,1.9rem)/1.1 var(--serif);letter-spacing:-.025em;text-wrap:balance;margin:0 0 .55rem}
-.agent-handoff .agent-status{margin:.65rem 0;padding:.1rem .7rem;border-left:2px solid var(--green)}
-.agent-handoff .agent-prompt{font-weight:700;color:var(--green)}
-.agent-handoff .agent-role{display:grid;gap:.1em;text-align:left;min-width:4.8rem}
-.agent-role small{font-weight:500}
-.agent-progress{font:600 .83rem/1.5 var(--sans);color:var(--soft)}
-.agent-handoff .handoff-approve{color:#fffaf0;border-color:var(--green);background:var(--green)}
-.agent-handoff .handoff-approve:hover:enabled{color:#fffaf0;background:#094639}
+.agent-handoff .handoff-date{margin:0 0 .25rem}
+.agent-handoff .handoff-guide{font:550 .85rem/1.4 var(--sans);color:var(--soft);margin:.75rem 0 .4rem}
+.handoff-steps{border-bottom:1px solid var(--line)}
+.handoff-steps details{border-top:1px solid var(--line)}
+.handoff-steps summary{list-style:none;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.15em .75em;min-height:44px;padding:.4rem 1.5rem .4rem .45rem;color:var(--green);font:650 .9rem/1.4 var(--sans)}
+.handoff-steps summary::-webkit-details-marker{display:none}
+.handoff-steps summary:hover,.handoff-steps details[open] summary{background:#e7e9dc}
+.handoff-steps summary small{color:var(--soft);font:500 .82rem/1.4 var(--sans)}
+.handoff-toggle{position:absolute;right:.55rem;top:50%;width:.55em;height:.55em;margin-top:-.35em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.handoff-steps details[open] .handoff-toggle{margin-top:-.1em;transform:rotate(225deg)}
+.handoff-steps p{margin:.45rem .45rem .6rem;font-size:1rem}
+.agent-handoff .handoff-outcome{margin:.7rem 0 0}
 .date-example{margin-bottom:1.35rem}
 .date-example h3{font:400 clamp(1.35rem,3vw,1.7rem)/1.15 var(--serif);margin:0;text-wrap:balance}
 .date-example code{font:600 .93em var(--sans);color:var(--copper)}
@@ -127,7 +132,7 @@ button{color:var(--ink);font:600 .88rem/1.35 var(--sans)}
 <h1><span>What I Made</span> <span><em>of 2026</em></span></h1>
 </div><p class="byline">Martin Lepage · Montréal · January 10–December 16, 2026</p></div>
 <div class="hero-copy"><p>On February 8, I asked, “What is GitHub? What is it used for?”</p><p>By December, my sisters were trying an app I’d built. One of the first things they needed to know was whether to enter the day or the month first.</p>
-<div class="choices"><a class="cta" href="#january">Follow my year</a><a class="alt" href="#agent-handoff">Try the agent handoff <span aria-hidden="true">↘</span></a></div></div></div>
+<div class="choices"><a class="cta" href="#january">Follow my year</a><a class="alt" href="#agent-handoff">See the agent handoff <span aria-hidden="true">↘</span></a></div></div></div>
 <nav class="timeline" aria-label="Jump to a scene"><a href="#january">January</a><a href="#february">February</a><a href="#spring">Spring and summer</a><a href="#august">August–September</a><a href="#november">November</a><a href="#december">December</a></nav>
 </div>
 <section class="scene" id="january" tabindex="-1" aria-labelledby="s-jan"><div class="date">January 19–22 <svg viewBox="0 0 100 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"><path d="M4 49Q30 47 42 32T90 6"/><path d="M4 51Q32 50 45 36T92 9"/><path d="M4 53Q36 53 48 39T94 12"/><path d="M4 55Q38 56 51 42T96 15"/></svg></div><div class="chapter-content"><h2 id="s-jan">In the cello section</h2>
@@ -163,24 +168,31 @@ button{color:var(--ink);font:600 .88rem/1.35 var(--sans)}
 <p><a class="work-jump" href="#work">More on building PHAROS <span aria-hidden="true">↘</span></a></p>
 </div></section>
 <section class="scene" id="august" tabindex="-1" aria-labelledby="s-aug"><div class="date">August–September <svg viewBox="0 0 100 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"><path d="M2 17h28m21 0h43"/><path d="M2 24h28m21 0h30"/><path d="M2 31h28m21 0h39"/><path d="M2 38h28m21 0h32"/></svg></div><div class="chapter-content"><h2 id="s-aug">Queen Keyport</h2>
-<p>In May I wrote ten roles for the Elemental Agents. Fire would build, Earth would review and Wood would test. By August I’d written down the evidence they had to hand over before I could call the work finished.</p>
+<p>In May I wrote ten roles for the Elemental Agents. Fire would build, Earth would review and Wood would test. By August those roles were part of how I shipped PHAROS.</p>
 <section class="agent-handoff" id="agent-handoff" tabindex="-1" aria-labelledby="agent-handoff-title">
-<h3 id="agent-handoff-title">Try an agent handoff</h3>
-<p>A fictional tour site offers a time that’s already booked. Send the fix through the Elemental Agents, then decide whether to approve it.</p>
-<div class="agent-status" role="status" aria-atomic="true">
-<p id="handoff-result" hidden></p>
-<p class="agent-prompt" id="handoff-prompt">Who should build the fix?</p>
+<p class="micro handoff-date"><time datetime="2026-08-21">August 21, 2026</time></p>
+<h3 id="agent-handoff-title">Inside a PHAROS release</h3>
+<p>With the <strong>Unified Accountability Engine</strong>, I wanted risky AI outputs to trigger a human review and leave a receipt for the decision. Water coordinated the work.</p>
+<p class="handoff-guide">Open a handoff to see what the agents did.</p>
+<div class="handoff-steps">
+<details name="engine-handoff">
+<summary>Air and Fire <small>Map and build</small><span class="handoff-toggle" aria-hidden="true"></span></summary>
+<p>Air (Gadget) mapped the existing demo and its privacy constraints. Fire turned it into a working tool with evidence records, review holds and downloadable receipts.</p>
+</details>
+<details name="engine-handoff" open>
+<summary>Earth and Chi <small>Stop and correct</small><span class="handoff-toggle" aria-hidden="true"></span></summary>
+<p>Earth found that an error in a second case could still make it into the exported receipt. That stopped the release. Chi approved a focused fix, Fire extended the check to every case in the export, and Earth confirmed the fix.</p>
+</details>
+<details name="engine-handoff">
+<summary>Metal <small>Review security</small><span class="handoff-toggle" aria-hidden="true"></span></summary>
+<p>Metal checked the build’s security and the integrity of its records. Its final review reported no critical, high or medium findings.</p>
+</details>
+<details name="engine-handoff">
+<summary>Wood’s test plan <small>Verify the build</small><span class="handoff-toggle" aria-hidden="true"></span></summary>
+<p>Gadget stepped in to run Wood’s test plan. All 103 app tests and nine tests of the site’s delivery rules passed.</p>
+</details>
 </div>
-<div class="controls" role="group" aria-label="Choose an agent">
-<button type="button" class="agent-role" data-role="fire"><span>Fire</span><small>Build</small></button>
-<button type="button" class="agent-role" data-role="earth"><span>Earth</span><small>Review</small></button>
-<button type="button" class="agent-role" data-role="wood"><span>Wood</span><small>Test</small></button>
-</div>
-<p class="agent-progress" id="handoff-progress">0 of 3 handoffs complete.</p>
-<div class="controls">
-<button type="button" class="handoff-approve" id="handoff-approve" hidden disabled>Approve the example</button>
-<button type="button" id="handoff-reset">Start again</button>
-</div>
+<p class="handoff-outcome">The corrected engine went live that day. In the live browser check, a case went on hold for review. The reviewer recorded a decision to modify the output and downloaded a receipt with five audit events.</p>
 </section>
 <p>I asked Codex to turn the skills I’d developed as a writer into a novel.</p><blockquote class="quote">“What came out of it was an absent character. A happy accident.”</blockquote><p>By August 19 I had a manuscript, <i>The Keyport Domain of Crystal</i>. There’s a crystal called the Witness. Three official records disagree.</p>
 <p>That month I began Aequitas so people in a dispute could point to the same evidence. I started Épistémè so researchers could compare how they read the same interview and record where they disagreed.</p>
@@ -359,75 +371,6 @@ button{color:var(--ink);font:600 .88rem/1.35 var(--sans)}
       dateResult.textContent = dateReadings[selected.dataset.dateOrder];
     });
   }
-  const handoff = document.getElementById('agent-handoff');
-  const agents = handoff.querySelectorAll('[data-role]');
-  const handoffPrompt = document.getElementById('handoff-prompt');
-  const handoffResult = document.getElementById('handoff-result');
-  const handoffProgress = document.getElementById('handoff-progress');
-  const approve = document.getElementById('handoff-approve');
-  const reset = document.getElementById('handoff-reset');
-  const steps = [
-    {
-      role: 'fire',
-      question: 'Who should build the fix?',
-      result: 'Fire added a calendar check to the example booking page.'
-    },
-    {
-      role: 'earth',
-      question: 'Who reviews the fix against the request?',
-      result: 'Earth checked that the change matches the request to keep booked times off the page.'
-    },
-    {
-      role: 'wood',
-      question: 'Who tests an open time and a booked one?',
-      result: 'Wood’s tests showed that an open time appears and a booked time stays off the list.'
-    }
-  ];
-  const roles = {
-    fire: 'Fire builds the change.',
-    earth: 'Earth reviews the change against the request.',
-    wood: 'Wood tests how the change behaves.'
-  };
-  let nextStep = 0;
-  let approved = false;
-
-  function showHandoff(message = '') {
-    const ready = nextStep === steps.length;
-    handoffPrompt.textContent = approved
-      ? 'You signed off on the example.'
-      : ready ? 'The fix is ready for your sign-off.' : steps[nextStep].question;
-    handoffResult.textContent = message;
-    handoffResult.hidden = !message;
-    handoffProgress.textContent = nextStep + ' of ' + steps.length + ' handoffs complete.';
-    approve.hidden = approve.disabled = !ready || approved;
-    for (const agent of agents) agent.disabled = ready;
-  }
-
-  for (const agent of agents) {
-    agent.addEventListener('click', () => {
-      const step = steps[nextStep];
-      if (!step) return;
-      if (step.role !== agent.dataset.role) {
-        showHandoff(roles[agent.dataset.role] + ' Try the role for this step.');
-        return;
-      }
-      nextStep++;
-      showHandoff(step.result);
-      if (!approve.hidden) approve.focus();
-    });
-  }
-  approve.addEventListener('click', () => {
-    if (nextStep !== steps.length || approved) return;
-    approved = true;
-    showHandoff('Fire built the fix, Earth reviewed it, and Wood tested both times.');
-    reset.focus();
-  });
-  reset.addEventListener('click', () => {
-    nextStep = 0;
-    approved = false;
-    showHandoff();
-    agents[0].focus();
-  });
   for (const button of document.querySelectorAll('.gif-toggle')) {
     const image = document.getElementById(button.getAttribute('aria-controls'));
     const poster = image.getAttribute('src');
